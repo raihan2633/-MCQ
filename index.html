@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>মুক্তিযুদ্ধ কুইজ অ্যাপ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Solaiman+Lipi&display=swap" rel="stylesheet">
+    <style>
+        /* CSS: ডিজাইন ও স্টাইলিং */
+        :root {
+            --green-bd: #006A4E;
+            --red-bd: #F42A41;
+            --gradient-start: #00AA4E;
+            --gradient-end: #4CFF00;
+        }
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: #f0f4f7;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            transition: background-color 0.5s ease-in-out;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        #home-screen {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(180deg, var(--green-bd) 0%, var(--red-bd) 100%);
+            color: white;
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .home-title {
+            font-family: 'Solaiman Lipi', serif;
+            font-size: 38px;
+            margin-bottom: 60px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px 30px;
+            margin-bottom: 20px;
+            border: none;
+            border-radius: 30px;
+            font-size: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            color: white;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+        }
+        .btn-start {
+            background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+            box-shadow: 0 4px 10px rgba(0, 106, 78, 0.5);
+        }
+        .btn-about {
+            background: linear-gradient(90deg, #FFA500, #FFD700);
+            box-shadow: 0 4px 10px rgba(255, 165, 0, 0.5);
+        }
+        .btn-exit {
+            background: linear-gradient(90deg, #CC0000, #FF5252);
+            box-shadow: 0 4px 10px rgba(204, 0, 0, 0.5);
+        }
+        #quiz-screen {
+            padding-top: 20px;
+            display: none;
+        }
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 20px;
+            color: var(--green-bd);
+        }
+        .progress-bar {
+            height: 8px;
+            background-color: #ddd;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        .progress-indicator {
+            height: 100%;
+            width: 0%;
+            background-color: var(--red-bd);
+            transition: width 0.3s ease-in-out;
+        }
+        .question-card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        .question-text {
+            font-family: 'Solaiman Lipi', serif;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            color: #2c3e50;
+        }
+        .option-btn {
+            background-color: white;
+            color: #333;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: 500;
+            text-align: left;
+            transition: background-color 0.3s, color 0.3s, transform 0.3s;
+            position: relative;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08);
+        }
+        .option-btn:not(.selected):hover {
+            background-color: #f1f1f1;
+        }
+        .correct {
+            background-color: var(--gradient-start) !important;
+            color: white !important;
+            border-color: var(--green-bd) !important;
+            animation: pop 0.3s ease-out;
+        }
+        .wrong {
+            background-color: var(--red-bd) !important;
+            color: white !important;
+            border-color: #CC0000 !important;
+            animation: shake 0.5s ease-in-out;
+        }
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-10px); }
+            40%, 80% { transform: translateX(10px); }
+        }
+        #result-screen {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .result-title {
+            font-size: 34px;
+            font-weight: bold;
+            color: var(--red-bd);
+            margin-bottom: 10px;
+        }
+        .score-message {
+            font-size: 22px;
+            margin-bottom: 30px;
+            color: #555;
+            font-weight: 600;
+        }
+        .score-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+            margin-bottom: 30px;
+        }
+        .score-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px dashed #eee;
+        }
+        .score-row:last-child {
+            border-bottom: none;
+        }
+        .score-label {
+            font-size: 18px;
+            color: #555;
+        }
+        .score-value {
+            font-family: 'Hind Siliguri', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: var(--red-bd);
+            opacity: 0;
+            animation: confetti-fall 2s forwards;
+            border-radius: 50%;
+            z-index: 100;
+        }
+        @keyframes confetti-fall {
+            0% { transform: translateY(-50vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+        .btn-try-again {
+            background: linear-gradient(90deg, var(--green-bd), var(--gradient-end));
+            box-shadow: 0 4px 10px rgba(0, 106, 78, 0.5);
+        }
+        #about-screen {
+            display: none;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .about-header {
+            font-size: 30px;
+            font-weight: bold;
+            color: var(--green-bd);
+            margin-bottom: 20px;
+        }
+        .about-text {
+            font-family: 'Solaiman Lipi', serif;
+            font-size: 20px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #444;
+        }
+    </style>
+</head>
+<body>
+   <!-- কন্টেন্ট এখানে থাকবে -->
+</body>
+</html>
